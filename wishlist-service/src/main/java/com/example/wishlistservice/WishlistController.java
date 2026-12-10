@@ -1,4 +1,4 @@
-package com.example.perfumeservice.wishlist;
+package com.example.wishlistservice;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

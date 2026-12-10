@@ -1,7 +1,5 @@
-package com.example.perfumeservice.wishlist;
+package com.example.wishlistservice;
 
-import com.example.perfumeservice.Perfume;
-import com.example.perfumeservice.PerfumeRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,11 +11,9 @@ import java.util.List;
 public class WishlistService {
 
     private final WishlistRepository wishlistRepository;
-    private final PerfumeRepository perfumeRepository;
 
-    public WishlistService(WishlistRepository wishlistRepository, PerfumeRepository perfumeRepository) {
+    public WishlistService(WishlistRepository wishlistRepository) {
         this.wishlistRepository = wishlistRepository;
-        this.perfumeRepository = perfumeRepository;
     }
 
     public WishlistItem saveToWishlist(Long userId, Long perfumeId, String notes) {
@@ -25,10 +21,7 @@ public class WishlistService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Perfume is already in this user's wishlist");
         }
 
-        Perfume perfume = perfumeRepository.findById(perfumeId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Perfume not found with ID: " + perfumeId));
-
-        WishlistItem item = new WishlistItem(userId, perfume, notes);
+        WishlistItem item = new WishlistItem(userId, perfumeId, notes);
         return wishlistRepository.save(item);
     }
 
