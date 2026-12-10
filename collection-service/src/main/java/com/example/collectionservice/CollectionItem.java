@@ -1,6 +1,5 @@
-package com.example.perfumeservice.collection;
+package com.example.collectionservice;
 
-import com.example.perfumeservice.Perfume;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -21,19 +20,18 @@ public class CollectionItem {
     @Column(name = "collection_name")
     private String collectionName;
 
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "perfume_id", nullable = false)
-    private Perfume perfume;
+    @Column(name = "perfume_id", nullable = false)
+    private Long perfumeId;
 
     @Column(name = "added_at", nullable = false)
     private LocalDateTime addedAt;
 
     public CollectionItem() {}
 
-    public CollectionItem(Long userId, String collectionName, Perfume perfume) {
+    public CollectionItem(Long userId, String collectionName, Long perfumeId) {
         this.userId = userId;
         this.collectionName = (collectionName == null || collectionName.isBlank()) ? "My Collection" : collectionName;
-        this.perfume = perfume;
+        this.perfumeId = perfumeId;
         this.addedAt = LocalDateTime.now();
     }
 
@@ -46,8 +44,8 @@ public class CollectionItem {
     public String getCollectionName() { return collectionName; }
     public void setCollectionName(String collectionName) { this.collectionName = collectionName; }
 
-    public Perfume getPerfume() { return perfume; }
-    public void setPerfume(Perfume perfume) { this.perfume = perfume; }
+    public Long getPerfumeId() { return perfumeId; }
+    public void setPerfumeId(Long perfumeId) { this.perfumeId = perfumeId; }
 
     public LocalDateTime getAddedAt() { return addedAt; }
     public void setAddedAt(LocalDateTime addedAt) { this.addedAt = addedAt; }

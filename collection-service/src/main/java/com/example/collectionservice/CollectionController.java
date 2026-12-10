@@ -1,4 +1,4 @@
-package com.example.perfumeservice.collection;
+package com.example.collectionservice;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

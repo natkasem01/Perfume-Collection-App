@@ -1,6 +1,5 @@
-package com.example.perfumeservice.wishlist;
+package com.example.wishlistservice;
 
-import com.example.perfumeservice.Perfume;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -9,8 +8,7 @@ import java.time.LocalDateTime;
         name = "wishlist_items",
         uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "perfume_id"})
 )
-public class
-WishlistItem {
+public class WishlistItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,9 +17,8 @@ WishlistItem {
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "perfume_id", nullable = false)
-    private Perfume perfume;
+    @Column(name = "perfume_id", nullable = false)
+    private Long perfumeId;
 
     @Column(name = "notes")
     private String notes;
@@ -31,9 +28,9 @@ WishlistItem {
 
     public WishlistItem() {}
 
-    public WishlistItem(Long userId, Perfume perfume, String notes) {
+    public WishlistItem(Long userId, Long perfumeId, String notes) {
         this.userId = userId;
-        this.perfume = perfume;
+        this.perfumeId = perfumeId;
         this.notes = notes;
         this.savedAt = LocalDateTime.now();
     }
@@ -44,8 +41,8 @@ WishlistItem {
     public Long getUserId() { return userId; }
     public void setUserId(Long userId) { this.userId = userId; }
 
-    public Perfume getPerfume() { return perfume; }
-    public void setPerfume(Perfume perfume) { this.perfume = perfume; }
+    public Long getPerfumeId() { return perfumeId; }
+    public void setPerfumeId(Long perfumeId) { this.perfumeId = perfumeId; }
 
     public String getNotes() { return notes; }
     public void setNotes(String notes) { this.notes = notes; }

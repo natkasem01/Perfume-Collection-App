@@ -1,7 +1,5 @@
-package com.example.perfumeservice.collection;
+package com.example.collectionservice;
 
-import com.example.perfumeservice.Perfume;
-import com.example.perfumeservice.PerfumeRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,11 +11,9 @@ import java.util.List;
 public class CollectionService {
 
     private final CollectionRepository collectionRepository;
-    private final PerfumeRepository perfumeRepository;
 
-    public CollectionService(CollectionRepository collectionRepository, PerfumeRepository perfumeRepository) {
+    public CollectionService(CollectionRepository collectionRepository) {
         this.collectionRepository = collectionRepository;
-        this.perfumeRepository = perfumeRepository;
     }
 
     public CollectionItem addToCollection(Long userId, Long perfumeId, String collectionName) {
@@ -25,10 +21,7 @@ public class CollectionService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Perfume is already in this user's collection");
         }
 
-        Perfume perfume = perfumeRepository.findById(perfumeId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Perfume not found with ID: " + perfumeId));
-
-        CollectionItem item = new CollectionItem(userId, collectionName, perfume);
+        CollectionItem item = new CollectionItem(userId, collectionName, perfumeId);
         return collectionRepository.save(item);
     }
 
